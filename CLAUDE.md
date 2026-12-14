@@ -1,4 +1,4 @@
-<!-- Altimist Baseline v14 — START -->
+<!-- Altimist Baseline v17 — START -->
 
 ## Working Principles
 
@@ -126,13 +126,13 @@ Where a repo's own `CLAUDE.md`, README or workflow still describes a Vercel flow
 
 ## Git Workflow
 
-### Protected branches
+### Guarded branches
 
-- **`main`** is protected on every Altimist repo. Never push directly.
-- **`staging`** is additionally protected on projects that keep a shared pre-production environment (see Review & Preview Workflow).
+- **`main`** is guarded on every Altimist repo. Never push directly.
+- **`staging`** is guarded the same way on projects that keep a shared pre-production environment (see Review & Preview Workflow).
 - All other branches (feature branches, topic branches, experiments) are unrestricted — any team member can push to them freely.
 
-We recommend configuring **GitHub branch protection rules** on each repo to enforce this mechanically: require PRs into `main` (and `staging` where a project has one), block direct pushes, optionally require status checks. The CLAUDE.md rule is the convention; branch protection is the belt-and-braces.
+**GitHub does not enforce any of this.** The `altimist` org is on the GitHub Free plan, and on Free a private repo gets no branch protection, no enforced rulesets and no required status checks (the API answers 403 "Upgrade to GitHub Pro"). GitHub Actions does not run on private repos either: runs end `startup_failure`. `main` and `staging` are guarded only by this convention (no direct pushes, PRs only), by the merge agent (the only route for `staging` merges on the repos it serves) and by Spark CI, which stands in for GitHub Actions. Anyone with push access can still push or force-push to them, so the rule is the guard. Decision record: ADR-107 in `altimist-strategy`.
 
 ### Workflow
 
@@ -155,6 +155,7 @@ There is no per-platform gatekeeper and no hand-off to a named individual. (Hist
 For user-facing visual output — web UI, artifacts, dashboards, charts, slides, styled docs — default to the [Altimist Design System](https://github.com/altimist/altimist-design-system): the agent-readable source of truth for the brand. Don't invent colours, fonts, or spacing — take exact values from `tokens/tokens.json` and follow that repo's README for wiring (distribution is copy-in per [ADR-033](https://github.com/altimist/altimist-strategy/blob/main/decisions/ADR-033-distribute-design-system-as-copy-in.md); there is no npm package). This doesn't apply to non-visual work (APIs, CLIs, data pipelines) — brand what a human sees.
 
 - **Respect the project's existing theme.** Introduce or change theming only when that is the task — never as a side effect of an unrelated change (Surgical Changes applies). If a project has no theme and the task is visual, propose the design system rather than ad-hoc styling.
+- **The look is the founder foundation with glass over it** (ratified canon, 21 Nov 2026). Flat pages are wrong. Layers, bottom to top: foundation (the stage gradient and film grain), fog cards, glass on chrome only (sticky header, keys, bars, sheets, tap plates — never a card, field or list row, and at most two blurred layers stacked), then controls and text. Nothing heavier than weight 500; hierarchy by opacity and tracking. `prefers-reduced-transparency` falls glass back to a solid. Take the values from [altimist-app-chassis](https://github.com/altimist/altimist-app-chassis) (`dist/chassis.css`: `--stage`, `--glass*`, `.glass`, `.fog`), which reads canon from the design system's `foundation` and `glass` token groups. On glass use the primary or secondary ink, never the quietest tier.
 - **Charts:** use the design system's `dataViz` tokens as the series palette. When a design-focused skill runs (`dataviz`, `artifact-design`, `frontend-design` where installed), apply Altimist tokens from the start — the brand is the default theme, not an afterthought.
 
 ## Documentation
@@ -187,7 +188,7 @@ Don't Read `.pdf` or `.docx` files directly — PDFs cost ~1,500–3,000 tokens 
 Some projects keep a dedicated `staging` branch: a shared, always-deployable pre-production environment that a change is exercised on before promotion. It exists because a reviewer should be able to use the change, not just read the diff.
 
 - Developers commit and push to their own feature branches as normal.
-- **No one pushes directly to `staging` or `main`.** Both are protected.
+- **No one pushes directly to `staging` or `main`.** GitHub does not block it on the Free plan (see Git Workflow), so this rule is the guard.
 - **Open and merge your own PRs** once checks are green.
 - Merging to `staging` deploys to the project's staging host (e.g. `staging.<prod-domain>`, or a separate `.dev` domain).
 - Reviewers exercise the change on the staging URL before approving.
@@ -243,14 +244,14 @@ If a user request asks for something a binding whitepaper or ADR precludes, surf
 Ideas about where Altimist goes next, and the plan being executed now, both live in `altimist-strategy` — not in this repo, not in a personal memory store, not in a chat.
 
 - **Before substantial work**, read `plan/CURRENT.md`. If the request isn't on the current milestone, say so before building — the same way you surface a conflict with a binding ADR. Off-plan work isn't forbidden; it should be a visible choice.
-- **Stop and propose — don't build — when work you've decided is needed** is off the critical path in `plan/CURRENT.md`, would take more than about half a day that no tracker row already covers, or is justified by a policy, regulation, contract or legal reading. This applies even when the work feels *required*, and even when you are authorised to proceed on your own recommendation for ordinary questions. Run `/revise-plan` to open a proposal stating what and why, the rule relied on (quoted, with a link), the facts it applies to, the cost, and what happens if we don't. Until both founders approve it, carry on with the critical path. *Work started on 2026-10-02 on an AI reading of a retention policy ran for a week before anyone outside the lane knew — this rule exists so that can't happen silently again.*
+- **Stop and propose — don't build — when work you've decided is needed** is off the critical path in `plan/CURRENT.md`, would take more than about half a day that no tracker row already covers, or is justified by a policy, regulation, contract or legal reading. This applies even when the work feels *required*, and even when you are authorised to proceed on your own recommendation for ordinary questions. Run `/revise-plan` to open a proposal stating what and why, the rule relied on (quoted, with a link), the facts it applies to, the cost, and what happens if we don't. Until all three officers (Arthur, Patrick, Rich) approve it, carry on with the critical path. *Work started on 2026-10-02 on an AI reading of a retention policy ran for a week before anyone outside the lane knew — this rule exists so that can't happen silently again.*
 - **A policy-based reason needs a person.** Your reading of a policy, regulation or contract is a hypothesis, not a finding. Quote the text, state the facts you're applying it to, and get the policy's human owner to confirm it applies before any work starts.
 - **When someone floats an idea** that isn't the task at hand — a feature, a product direction, a process change — run `/record-idea` rather than letting it die in the session or land in a personal memory store. It asks only for what's missing, and an ideas-only PR merges once checks pass.
 - **When ideas are waiting** (`status: new` in `ideas/`) and the user asks what's next, or a week has passed since the last triage, run `/triage-ideas`. It decides nothing alone — each idea is one decision card for the user.
 - **When finished work meets the current milestone's success criteria**, or the user changes scope or a date, run `/revise-plan`.
-- **Folding ideas into the plan** follows the fold-in rule in `ideas/README.md`: only cheap (about a day), on-objective ideas that move no date, add no vendor and need no ADR go straight in. Anything that changes milestone scope or date needs both founders. Never edit `plan/CURRENT.md` by hand — the skills keep the revision log.
+- **Folding ideas into the plan** follows the fold-in rule in `ideas/README.md`: only cheap (about a day), on-objective ideas that move no date, add no vendor and need no ADR go straight in. Anything that changes milestone scope or date needs all three officers (Arthur, Patrick, Rich). Until Altimist has an approval system for company-level decisions, an officer may approve in person, and Patrick records the sign-off on the PR. Once that system exists, approvals go through it. Never edit `plan/CURRENT.md` by hand — the skills keep the revision log.
 
-<!-- Altimist Baseline v14 — END -->
+<!-- Altimist Baseline v17 — END -->
 
 ## Project
 
