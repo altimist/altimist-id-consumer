@@ -1,4 +1,4 @@
-<!-- Altimist Baseline v17 — START -->
+<!-- Altimist Baseline v18 — START -->
 
 ## Working Principles
 
@@ -232,6 +232,7 @@ Strategic context for this repo lives in [`altimist/altimist-strategy`](https://
 - **Themes** (`themes/`) — multi-repo strategic objectives; align this repo's roadmap with the theme(s) it serves. Epics live in each product repo's `docs/epics/`.
 - **The live plan** (`plan/CURRENT.md`) — what Altimist is executing now. See **Ideas and the live plan** below.
 - **Ideas** (`ideas/`) — ideas on future direction, triaged against the live plan.
+- **Process and infrastructure** ([`vision/process-and-infrastructure.md`](https://github.com/altimist/altimist-strategy/blob/main/vision/process-and-infrastructure.md)) — how work flows from idea to production (who does each step, what it records, what deploys), the infrastructure behind it, and the path from where we are to there. Read it before changing how work is reviewed, merged, tested or deployed.
 
 Each consumer repo should list the *specific* whitepapers / ADRs that bind it (usually one or two) in its own `CLAUDE.md` Project section — see [altimist-id](https://github.com/altimist/altimist-id/blob/main/CLAUDE.md#source-of-truth--the-altimist-finternet-native-identity-whitepaper) for the pattern.
 
@@ -251,7 +252,7 @@ Ideas about where Altimist goes next, and the plan being executed now, both live
 - **When finished work meets the current milestone's success criteria**, or the user changes scope or a date, run `/revise-plan`.
 - **Folding ideas into the plan** follows the fold-in rule in `ideas/README.md`: only cheap (about a day), on-objective ideas that move no date, add no vendor and need no ADR go straight in. Anything that changes milestone scope or date needs all three officers (Arthur, Patrick, Rich). Until Altimist has an approval system for company-level decisions, an officer may approve in person, and Patrick records the sign-off on the PR. Once that system exists, approvals go through it. Never edit `plan/CURRENT.md` by hand — the skills keep the revision log.
 
-<!-- Altimist Baseline v17 — END -->
+<!-- Altimist Baseline v18 — END -->
 
 ## Project
 
